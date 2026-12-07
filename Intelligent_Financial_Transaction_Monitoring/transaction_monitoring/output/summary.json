@@ -1,0 +1,31 @@
+{
+  "total_transactions": 6082,
+  "total_alerts": 45,
+  "alerts_by_severity": {
+    "MEDIUM": 23,
+    "LOW": 16,
+    "HIGH": 6
+  },
+  "rule_trigger_counts": {
+    "HIGH_AMOUNT": 8,
+    "STRUCTURING": 16,
+    "VELOCITY": 17,
+    "HIGH_RISK_COUNTRY": 6,
+    "ODD_HOURS": 13
+  },
+  "top_customers_by_alerts": {
+    "C0183": 5,
+    "C0168": 4,
+    "C0005": 4,
+    "C0089": 3,
+    "C0039": 3
+  },
+  "evaluation": {
+    "true_positives": 44,
+    "false_positives": 1,
+    "false_negatives": 38,
+    "precision": 0.978,
+    "recall": 0.537,
+    "f1": 0.693
+  }
+}

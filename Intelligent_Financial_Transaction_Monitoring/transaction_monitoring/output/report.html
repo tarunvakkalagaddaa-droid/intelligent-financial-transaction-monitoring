@@ -1,0 +1,336 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>Transaction Monitoring Report</title>
+<style>body{font-family:Arial,sans-serif;margin:2rem;color:#222}
+table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #ccc;padding:4px 10px;font-size:13px}
+th{background:#f0f0f0}</style></head><body>
+<h1>Intelligent Financial Transaction Monitoring</h1>
+<p>6082 transactions analysed &middot; 45 alerts raised.</p>
+<h2>Alerts by severity</h2><table><tr><td>MEDIUM</td><td>23</td></tr><tr><td>LOW</td><td>16</td></tr><tr><td>HIGH</td><td>6</td></tr></table>
+<h2>Rule triggers</h2><table><tr><td>HIGH_AMOUNT</td><td>8</td></tr><tr><td>STRUCTURING</td><td>16</td></tr><tr><td>VELOCITY</td><td>17</td></tr><tr><td>HIGH_RISK_COUNTRY</td><td>6</td></tr><tr><td>ODD_HOURS</td><td>13</td></tr></table>
+<h2>Model evaluation (vs. labelled data)</h2><pre>{
+  "true_positives": 44,
+  "false_positives": 1,
+  "false_negatives": 38,
+  "precision": 0.978,
+  "recall": 0.537,
+  "f1": 0.693
+}</pre>
+<h2>Top 25 alerts</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>txn_id</th>
+      <th>customer_id</th>
+      <th>timestamp</th>
+      <th>amount</th>
+      <th>channel</th>
+      <th>country</th>
+      <th>triggered_rules</th>
+      <th>ml_score</th>
+      <th>risk_score</th>
+      <th>severity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>T001639</td>
+      <td>C0128</td>
+      <td>2026-11-09 01:00:00</td>
+      <td>24072.03</td>
+      <td>ONLINE</td>
+      <td>SY</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>100.000000</td>
+      <td>85.0</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T003423</td>
+      <td>C0081</td>
+      <td>2026-11-18 00:23:00</td>
+      <td>22532.47</td>
+      <td>ONLINE</td>
+      <td>MM</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>99.922979</td>
+      <td>85.0</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T005675</td>
+      <td>C0089</td>
+      <td>2026-11-29 00:43:00</td>
+      <td>9059.50</td>
+      <td>ATM</td>
+      <td>IN</td>
+      <td>STRUCTURING,ODD_HOURS</td>
+      <td>74.151410</td>
+      <td>84.7</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T003425</td>
+      <td>C0179</td>
+      <td>2026-11-18 02:30:00</td>
+      <td>12606.61</td>
+      <td>ONLINE</td>
+      <td>SY</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>95.097878</td>
+      <td>83.0</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T001405</td>
+      <td>C0028</td>
+      <td>2026-11-08 00:00:00</td>
+      <td>9284.62</td>
+      <td>ONLINE</td>
+      <td>AF</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>90.465190</td>
+      <td>81.2</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T001037</td>
+      <td>C0027</td>
+      <td>2026-11-06 04:45:00</td>
+      <td>5795.39</td>
+      <td>ONLINE</td>
+      <td>SY</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>88.445319</td>
+      <td>80.4</td>
+      <td>HIGH</td>
+    </tr>
+    <tr>
+      <td>T003881</td>
+      <td>C0168</td>
+      <td>2026-11-20 11:37:48</td>
+      <td>247.04</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>73.990325</td>
+      <td>79.6</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T004025</td>
+      <td>C0009</td>
+      <td>2026-11-21 04:30:00</td>
+      <td>6537.50</td>
+      <td>ONLINE</td>
+      <td>IR</td>
+      <td>HIGH_RISK_COUNTRY,ODD_HOURS</td>
+      <td>86.343487</td>
+      <td>79.5</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T005674</td>
+      <td>C0089</td>
+      <td>2026-11-29 00:43:00</td>
+      <td>9377.99</td>
+      <td>ATM</td>
+      <td>IN</td>
+      <td>STRUCTURING,ODD_HOURS</td>
+      <td>57.878908</td>
+      <td>78.2</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T005676</td>
+      <td>C0089</td>
+      <td>2026-11-29 01:43:00</td>
+      <td>9132.02</td>
+      <td>ATM</td>
+      <td>IN</td>
+      <td>STRUCTURING,ODD_HOURS</td>
+      <td>57.576703</td>
+      <td>78.0</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T001556</td>
+      <td>C0039</td>
+      <td>2026-11-08 15:08:52</td>
+      <td>487.48</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>69.487382</td>
+      <td>77.8</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T001705</td>
+      <td>C0093</td>
+      <td>2026-11-09 12:21:15</td>
+      <td>390.53</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>68.492282</td>
+      <td>77.4</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003582</td>
+      <td>C0024</td>
+      <td>2026-11-18 16:36:20</td>
+      <td>1104.37</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>67.956886</td>
+      <td>77.2</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003424</td>
+      <td>C0144</td>
+      <td>2026-11-18 02:18:00</td>
+      <td>9539.56</td>
+      <td>ATM</td>
+      <td>IN</td>
+      <td>STRUCTURING,ODD_HOURS</td>
+      <td>52.527423</td>
+      <td>76.0</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003882</td>
+      <td>C0168</td>
+      <td>2026-11-20 11:38:24</td>
+      <td>691.64</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>62.614452</td>
+      <td>75.0</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T002262</td>
+      <td>C0183</td>
+      <td>2026-11-12 00:42:00</td>
+      <td>9188.16</td>
+      <td>ATM</td>
+      <td>IN</td>
+      <td>STRUCTURING,ODD_HOURS</td>
+      <td>49.665590</td>
+      <td>74.9</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T004328</td>
+      <td>C0005</td>
+      <td>2026-11-22 13:16:36</td>
+      <td>568.77</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>62.128506</td>
+      <td>74.9</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003883</td>
+      <td>C0168</td>
+      <td>2026-11-20 11:38:30</td>
+      <td>1031.71</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>60.813101</td>
+      <td>74.3</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T002206</td>
+      <td>C0154</td>
+      <td>2026-11-11 16:23:10</td>
+      <td>1255.78</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>60.826464</td>
+      <td>74.3</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T004325</td>
+      <td>C0005</td>
+      <td>2026-11-22 13:15:23</td>
+      <td>600.85</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>60.683998</td>
+      <td>74.3</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003886</td>
+      <td>C0168</td>
+      <td>2026-11-20 11:41:36</td>
+      <td>1161.71</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>60.282685</td>
+      <td>74.1</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T001557</td>
+      <td>C0039</td>
+      <td>2026-11-08 15:09:15</td>
+      <td>1261.86</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>59.946122</td>
+      <td>74.0</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T004326</td>
+      <td>C0005</td>
+      <td>2026-11-22 13:15:35</td>
+      <td>976.35</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>59.752193</td>
+      <td>73.9</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T003581</td>
+      <td>C0024</td>
+      <td>2026-11-18 16:35:32</td>
+      <td>837.76</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>59.790766</td>
+      <td>73.9</td>
+      <td>MEDIUM</td>
+    </tr>
+    <tr>
+      <td>T002205</td>
+      <td>C0154</td>
+      <td>2026-11-11 16:22:24</td>
+      <td>1186.67</td>
+      <td>ONLINE</td>
+      <td>IN</td>
+      <td>VELOCITY</td>
+      <td>57.261192</td>
+      <td>72.9</td>
+      <td>MEDIUM</td>
+    </tr>
+  </tbody>
+</table>
+</body></html>
